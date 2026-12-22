@@ -46,8 +46,11 @@ Get a key at https://getanyapi.com/dashboard/keys. Agents can mint their own
 free-trial key with no dashboard and no email:
 
 ```bash
-curl -s -X POST https://api.getanyapi.com/agent/signup
+curl -s -X POST https://api.getanyapi.com/agent/signup \
+  -H 'Content-Type: application/json' -d '{"foundVia": "github.com/getanyapi-com/mcp"}'
 ```
+
+`foundVia` is optional: the page or search that led the agent here.
 
 ## Configuration
 
