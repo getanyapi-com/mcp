@@ -13,7 +13,8 @@ const DEFAULT_URL = 'https://api.getanyapi.com/mcp';
  *
  * `ANYAPI_API_KEY` is optional on purpose: the hosted server answers
  * `initialize` and `tools/list` without a credential, so discovery and any
- * directory health check work unauthenticated. Only `tools/call` needs a key.
+ * directory health check work unauthenticated. So do the catalog tools, and
+ * `run_api` within a small free daily allowance per network.
  */
 export function readConfig(env: NodeJS.ProcessEnv = process.env): ProxyConfig {
   const raw = env.ANYAPI_MCP_URL?.trim() || DEFAULT_URL;
