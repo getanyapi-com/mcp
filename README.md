@@ -56,7 +56,7 @@ curl -s -X POST https://api.getanyapi.com/agent/signup \
 
 | Variable | Required | Default | Meaning |
 | --- | --- | --- | --- |
-| `ANYAPI_API_KEY` | No | none | Your AnyAPI key. Running an API needs it. Connecting, listing the tools, and the four catalog tools do not. |
+| `ANYAPI_API_KEY` | No | none | Your AnyAPI key. Without it, runs are free from a small daily allowance per network, and the account tools do not answer. |
 | `ANYAPI_MCP_URL` | No | `https://api.getanyapi.com/mcp` | The hosted endpoint to proxy to. |
 
 The key is optional on purpose, but be precise about what that buys. The hosted
@@ -64,7 +64,11 @@ server answers `initialize` and `tools/list` without a credential, so a client
 connects and sees the ten tools with no account. It also answers the four
 catalog tools without one - `search_apis`, `list_apis`, `get_api` and
 `quote_api` - so a keyless install can find an API, read its input schema and
-price a call. **`run_api` and the account tools return 401 without a key.**
+price a call.
+
+**`run_api` also works without a key**, free, from a small daily allowance per
+network. A run beyond that allowance, an API that runs as a job, and the account
+tools return 401 without a key.
 
 The same catalog is public over REST as well:
 `GET https://api.getanyapi.com/catalog` and
