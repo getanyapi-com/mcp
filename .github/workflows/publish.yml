@@ -47,11 +47,12 @@ jobs:
           tags: |
             type=semver,pattern={{version}}
             type=raw,value=latest
-      # An OCI archive keeps the build's attestation, which `docker save` can lose.
+      # Without `provenance`, buildx attests only an image it pushes itself.
       - uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
         with:
           context: .
           outputs: type=oci,dest=image.tar
+          provenance: mode=min
           labels: ${{ steps.meta.outputs.labels }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
